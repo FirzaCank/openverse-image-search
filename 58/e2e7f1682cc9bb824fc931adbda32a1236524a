@@ -1,0 +1,28 @@
+.gitignore
+  h_1cf91b3d325968 1-4,6-9,12-14
+  s_e3092998feb378::t_372ff0129fb7b3 5,10-11
+.dockerignore
+  h_1cf91b3d325968 1-6,8-11
+  h_1cf91b3d325968 7,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "58e2e7f1682cc9bb824fc931adbda32a1236524a",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_e3092998feb378": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f9e0d0b-bba5-4b87-aa0f-91c4e1209ace",
+        "model": "unknown"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
