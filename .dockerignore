@@ -1,0 +1,12 @@
+# keep the context build small & free of data and secrets
+data/
+.git/
+.venv/
+target/
+spikes/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.db
+.pytest_cache/
