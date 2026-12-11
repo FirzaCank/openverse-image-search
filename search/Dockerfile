@@ -28,4 +28,4 @@ RUN useradd --create-home app && mkdir /milvus-data && chown app /milvus-data
 USER app
 
 EXPOSE 8501
-CMD ["streamlit", "run", "src/imgsearch/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+CMD ["python", "-m", "imgsearch.serve"]
