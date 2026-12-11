@@ -1,0 +1,29 @@
+search/tests/test_serve.py
+  s_d1ce3b555a1151::t_d0ccdc88c986b4 2,9-11
+  s_d1ce3b555a1151::t_65f7d215aba6b3 1,3-8,12-20
+search/Dockerfile
+  s_d1ce3b555a1151::t_d03217a4697c50 31
+search/src/imgsearch/serve.py
+  s_d1ce3b555a1151::t_3b1a06146853e8 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08d6a567d097703a98492211d52d43323921f11b",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_d1ce3b555a1151": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cac09de-a450-49d7-a94b-d5846a29e3ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
