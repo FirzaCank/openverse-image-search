@@ -44,9 +44,6 @@ def main() -> None:
                     st.warning(f"Image file missing: {hit.file_name}")
                 st.caption(query.credit_line(credits.get(hit.id)))
 
-    st.divider()
-    st.caption("Images come from the Openverse API. Openverse does not endorse this project.")
-
 
 if __name__ == "__main__":
     main()

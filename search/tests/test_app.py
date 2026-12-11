@@ -61,7 +61,6 @@ def test_search_shows_best_match_first_with_credit(env):
     assert not at.exception
     captions = [c.value for c in at.caption]
     assert any("by Gina · CC BY" in c for c in captions)
-    assert any("Openverse does not endorse" in c for c in captions)
     assert any("Credit unknown" in c for c in captions)
 
 
