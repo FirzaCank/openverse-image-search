@@ -1,0 +1,25 @@
+compose.yaml
+  s_d1ce3b555a1151::t_de8a6f8f4332cc 83
+  s_d1ce3b555a1151::t_943f056f555edf 21-22,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "538c4674cb1c17bf70e0f2b9d79a4d635f35cf10",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_d1ce3b555a1151": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cac09de-a450-49d7-a94b-d5846a29e3ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
