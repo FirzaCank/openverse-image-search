@@ -1,0 +1,27 @@
+search/Dockerfile
+  s_d1ce3b555a1151::t_114e6aaf71d85d 23-24
+search/.streamlit/config.toml
+  s_d1ce3b555a1151::t_ebb67046dab394 1-4
+  s_d1ce3b555a1151::t_061e229651f5e4 5-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e8e16d713d2ef72db647a54d14fa8206f1ab3df5",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_d1ce3b555a1151": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cac09de-a450-49d7-a94b-d5846a29e3ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
