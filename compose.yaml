@@ -18,9 +18,12 @@ services:
       retries: 12
       start_period: 10s
     mem_limit: 512m
+    # long-running services come back after a reboot, the one-shot ones do not
+    restart: unless-stopped
 
   fetcher:
     build: ./fetcher
+    restart: unless-stopped
     volumes:
       - data:/data
     # published on the loopback only, for the curl examples in the README
@@ -77,6 +80,7 @@ services:
       milvus:
         condition: service_healthy
     mem_limit: 1536m
+    restart: unless-stopped
 
 volumes:
   data:
