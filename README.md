@@ -44,8 +44,10 @@ curl -X POST http://localhost:8081/api/fetch-jobs -H 'Content-Type: application/
 curl http://localhost:8081/api/fetch-jobs/<jobId>
 ```
 
-Tested on macOS arm64 with Docker Desktop 29.8 and 4 GB of memory for Docker.
-Linux x86 is not tested yet.
+Tested on two machines:
+
+- macOS arm64 with Docker Desktop 29.8 and 4 GB of memory for Docker.
+- Ubuntu 26.04 x86_64 on an AWS EC2 `c7i-flex.large` with Docker 29.10.2, from a clean install on 2026-12-11. The first run took 21 minutes. Ingestion reported `new: 525`. A rerun reported `unchanged: 525`.
 
 ### Run without Docker
 
@@ -73,7 +75,7 @@ The first ingest run downloads the CLIP model (about 600 MB) into the Hugging Fa
 ```bash
 # Java: 67 tests
 cd fetcher && ./mvnw test
-# Python: 57 fast tests, plus 1 slow test that loads the real model
+# Python: 58 fast tests, plus 1 slow test that loads the real model
 cd search && uv run pytest
 cd search && uv run pytest -m slow
 ```
