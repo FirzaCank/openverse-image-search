@@ -1,0 +1,27 @@
+search/src/imgsearch/ingest.py
+  s_b653fb75db0656::t_8f9d865e43a16c 8,39-40,57-65,67-69
+  s_b653fb75db0656::t_6523ed31eed152 47-51
+  s_b653fb75db0656::t_0583f6fdc965c3 2-7,9-38,41-46,52-56,66,70-126
+  s_b653fb75db0656::t_3b978943ae78a5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b778d2f460bf18f9132ee8e6a9fe0251d87ca19f",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
