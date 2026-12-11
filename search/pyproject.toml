@@ -1,0 +1,44 @@
+[project]
+name = "imgsearch"
+version = "0.1.0"
+description = "Text search over images with CLIP, Milvus Lite and Streamlit"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pymilvus[milvus-lite]==3.0.4",
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+    "pillow==13.0.0",
+    "numpy==2.5.5",
+    "streamlit==1.68.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imgsearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: loads the real CLIP model"]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+# Linux wheels from PyPI pull CUDA packages, so use the CPU index there
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
