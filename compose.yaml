@@ -1,0 +1,83 @@
+name: openverse-image-search
+
+x-search: &search
+  build: ./search
+  image: imgsearch-search
+
+services:
+  # Milvus Lite as a server, so ingest (writer) and app (reader) can share it
+  milvus:
+    <<: *search
+    command: ["milvus-lite", "server", "--data-dir", "/milvus-data", "--host", "0.0.0.0", "--port", "19530"]
+    volumes:
+      - milvus-data:/milvus-data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pymilvus import MilvusClient; MilvusClient(uri='http://localhost:19530').list_collections()"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 10s
+    mem_limit: 512m
+
+  fetcher:
+    build: ./fetcher
+    volumes:
+      - data:/data
+    # published on the loopback only, for the curl examples in the README
+    ports:
+      - "127.0.0.1:8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/actuator/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    mem_limit: 512m
+
+  # one-shot: start the fetch job and wait until it is DONE
+  bootstrap:
+    image: curlimages/curl:8.17.0
+    entrypoint: ["sh", "/bootstrap-fetch.sh"]
+    environment:
+      FETCHER_URL: http://fetcher:8080
+    volumes:
+      - ./scripts/bootstrap-fetch.sh:/bootstrap-fetch.sh:ro
+    depends_on:
+      fetcher:
+        condition: service_healthy
+    restart: "no"
+
+  # one-shot: sync the image folder into Milvus
+  ingest:
+    <<: *search
+    command: ["python", "-m", "imgsearch.ingest"]
+    environment:
+      DATA_DIR: /data
+      MILVUS_URI: http://milvus:19530
+    volumes:
+      - data:/data:ro
+    depends_on:
+      milvus:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    restart: "no"
+    mem_limit: 2g
+
+  app:
+    <<: *search
+    environment:
+      DATA_DIR: /data
+      MILVUS_URI: http://milvus:19530
+    volumes:
+      - data:/data:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      milvus:
+        condition: service_healthy
+    mem_limit: 1536m
+
+volumes:
+  data:
+  milvus-data:
