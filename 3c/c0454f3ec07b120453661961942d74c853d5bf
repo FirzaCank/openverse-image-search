@@ -1,0 +1,30 @@
+README.md
+  s_b653fb75db0656::t_825b4a7fe44c2c 4,6-10,16-24,27-61,63-66,68,70-73,76-99,101-112,116-120,122,124-143,145-146,149-154,156-157,160-172,174,177-210,213-215,217,219,222-227,232-278
+  s_b653fb75db0656::t_2a7e4f4e0eb194 173
+  s_b653fb75db0656::t_f6d62b20b78935 115,155,218,228
+  s_b653fb75db0656::t_38c1cdde36deed 25-26,123
+  s_b653fb75db0656::t_e96bd8d7d224d2 67,69
+  s_b653fb75db0656::t_be123a3602a6a5 14,62,100,121,144,216
+  s_b653fb75db0656::t_88be83d88aeedd 15,229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3cc0454f3ec07b120453661961942d74c853d5bf",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
