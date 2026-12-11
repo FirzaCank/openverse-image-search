@@ -1,0 +1,24 @@
+.github/workflows/ci.yml
+  s_b653fb75db0656::t_17cb8402f6a1b8 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "311d1daf297d2852a5b4de9001e8dfa314bd6c66",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
