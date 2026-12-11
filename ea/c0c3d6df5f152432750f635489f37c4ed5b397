@@ -1,0 +1,34 @@
+fetcher/Dockerfile
+  s_b653fb75db0656::t_8b379d95e9b6be 1-16
+search/.dockerignore
+  s_b653fb75db0656::t_8b379d95e9b6be 1-5
+fetcher/.dockerignore
+  s_b653fb75db0656::t_8b379d95e9b6be 1
+search/Dockerfile
+  s_b653fb75db0656::t_8b379d95e9b6be 1-5,7-16,18-20,24,28-31
+  s_b653fb75db0656::t_45cbcb9c2b6e4b 25
+  s_b653fb75db0656::t_689e74c001364e 6
+  s_b653fb75db0656::t_38c1cdde36deed 17,21-23
+  s_b653fb75db0656::t_d68013db7cf08b 26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eac0c3d6df5f152432750f635489f37c4ed5b397",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
