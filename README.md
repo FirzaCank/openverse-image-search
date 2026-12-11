@@ -12,7 +12,7 @@ The system has three parts:
 ## Quick start
 
 You need Docker with Compose, about 5 GB of free disk and an internet connection.
-The build downloads the CLIP model (about 600 MB) and the Python packages. The image `imgsearch-search` is 3.6 GB.
+The build downloads the CLIP model (about 600 MB) and the Python packages.
 The first run downloads about 525 images at one request per second. Wait about 13 minutes.
 
 ```bash
@@ -203,7 +203,6 @@ cd search && uv run python -m imgsearch.evaluate
 
 Do not read these numbers as a quality claim. The classes are easy and far apart. Each class has only 25 images. The labels contain some noise.
 A score near 1.00 only shows that the pipeline works. It does not show how the system handles hard queries.
-Only `evaluate.py` reads `manifest.jsonl`.
 
 ### Measured on a MacBook (Apple silicon, CPU only)
 
