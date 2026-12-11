@@ -1,0 +1,48 @@
+fetcher/src/test/java/com/example/imgfetch/ImageStoreTest.java
+  s_b653fb75db0656::t_00abab6646ec4d 1-21,23-73
+  s_b653fb75db0656::t_9ee7267cd14e0e 22
+fetcher/src/test/java/com/example/imgfetch/OpenverseClientTest.java
+  s_b653fb75db0656::t_c258624d1dbffd 126,141-146
+  s_b653fb75db0656::t_00abab6646ec4d 1-36,38-125,127-140,148-165
+  s_b653fb75db0656::t_427c10ec08cc9b 147
+  s_b653fb75db0656::t_5d9315cc72a350 37
+fetcher/src/test/java/com/example/imgfetch/FetchJobServiceTest.java
+  s_b653fb75db0656::t_ce0756462cdb79 1-45,47-124,126-318
+  s_b653fb75db0656::t_9ee7267cd14e0e 46,125
+fetcher/src/test/java/com/example/imgfetch/HttpRetryTest.java
+  s_b653fb75db0656::t_00abab6646ec4d 1-192
+fetcher/src/test/java/com/example/imgfetch/FetcherApplicationTest.java
+  s_b653fb75db0656::t_a4297ffdc4937c 1-32,35-37
+  s_b653fb75db0656::t_9f3757f189017d 34
+  s_b653fb75db0656::t_9ee7267cd14e0e 33
+fetcher/src/test/java/com/example/imgfetch/RecordingSleeper.java
+  s_b653fb75db0656::t_00abab6646ec4d 1-15
+fetcher/src/test/java/com/example/imgfetch/FetchJobControllerTest.java
+  s_b653fb75db0656::t_a4297ffdc4937c 1-127
+fetcher/src/test/java/com/example/imgfetch/MetadataWriterTest.java
+  s_b653fb75db0656::t_9ee7267cd14e0e 20
+  s_b653fb75db0656::t_38e9a04a10c981 91-102,107-108
+  s_b653fb75db0656::t_c3e3461fdb4e9e 103-106
+  s_b653fb75db0656::t_00abab6646ec4d 1-19,21-90,109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e9fcf58e4d6f2183d88ba4b0d0f4f60a5366128",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
