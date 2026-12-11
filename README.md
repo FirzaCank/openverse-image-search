@@ -229,6 +229,7 @@ A score near 1.00 only shows that the pipeline works. It does not show how the s
 
 - CLIP ViT-B/32 is the small CLIP model. Its zero-shot accuracy on ImageNet is lower than the larger models.
 - The model is trained mostly on English text. The Indonesian query `anjing di salju` finds dogs but ignores the snow.
+- The search has no score threshold. A query outside the 21 classes, such as `a human is playing games`, returns the nearest images anyway. The scores are flat, about 0.23 to 0.26.
 - The labels are noisy and the evaluation set is small. See the evaluation section.
 - Milvus Lite 3.2.2 is a Python engine on top of FAISS. It is not the Milvus server. The `pymilvus` calls are the same, but I did not test Milvus standalone.
 - Job status lives in memory. A restart loses it. The files on disk remain, so a rerun continues.
