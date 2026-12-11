@@ -1,18 +1,19 @@
 # Openverse image search
 
-Search openly licensed images with text. The index uses image pixels only.
-Images come from the [Openverse](https://openverse.org) API. This project is made with Openverse and Openverse does not endorse it.
+Type a few words and find matching photos. The search uses image pixels only.
+The images come from the [Openverse](https://openverse.org) API. This project is made with Openverse. Openverse does not endorse it.
 
 The system has three parts:
 
-1. A Java Spring Boot **fetcher** that downloads images from Openverse into a folder.
-2. A Python **ingestion** step that turns each image into a vector with CLIP and stores it in Milvus.
-3. A Streamlit **search page** that turns a text query into a vector and shows the closest images.
+1. A Java Spring Boot **fetcher**. It downloads images from Openverse into a folder.
+2. A Python **ingestion** step. It turns each image into a vector with CLIP and stores the vector in Milvus.
+3. A Streamlit **search page**. It turns your text into a vector and shows the closest images.
 
 ## Quick start
 
-You need Docker with Compose, about 5 GB of free disk and internet access. The build downloads the CLIP model (about 600 MB) and the Python packages. The image `imgsearch-search` is 3.6 GB.
-The first run downloads about 525 images at one request per second, so wait about 13 minutes.
+You need Docker with Compose, about 5 GB of free disk and an internet connection.
+The build downloads the CLIP model (about 600 MB) and the Python packages. The image `imgsearch-search` is 3.6 GB.
+The first run downloads about 525 images at one request per second. Wait about 13 minutes.
 
 ```bash
 # build all images, fetch images, ingest them, start the search page
@@ -22,8 +23,14 @@ docker compose up --build
 Open <http://localhost:8501> when the `ingest` container has exited with code 0.
 Before that, the page shows "The index is empty".
 
-Run it again and the data stays. The fetcher skips files it has, and ingestion reports `unchanged`. Compose starts a new fetch job each time. If Openverse changes its result order, a rerun can add a few images, and ingestion then reports them as `new`. Milvus data and images stay in Docker volumes. `docker compose down -v` deletes them.
-If the fetch job ends with `FAILED` or `RATE_LIMITED` after it saved some images, the stack continues with the partial data. Run `curl -X POST http://localhost:8081/api/fetch-jobs` later to fetch the rest, then `docker compose run --rm --no-deps ingest`.
+You can run the same command again. Your data stays:
+
+- The fetcher skips the files it already has. Ingestion reports `unchanged`.
+- Compose starts a new fetch job each time. If Openverse changes its result order, a rerun can add a few images. Ingestion reports them as `new`.
+- Images and Milvus data live in Docker volumes. `docker compose down -v` deletes them.
+
+Sometimes the fetch job ends with `FAILED` or `RATE_LIMITED` after it saved some images. The stack then continues with the images it has.
+To fetch the rest later, run `curl -X POST http://localhost:8081/api/fetch-jobs`. Then run `docker compose run --rm --no-deps ingest`.
 
 The fetch API is also on <http://localhost:8081>.
 
@@ -112,15 +119,15 @@ It has no field for a title, a tag or a class. A test checks this.
 
 ## Design decisions
 
-Each row lists the choice, the main alternative, and the event that changes the choice.
+Each row shows my choice, the main alternative, and what makes me change the choice.
 
 | Decision | Alternative | Why this choice | Change it when |
 |---|---|---|---|
-| Image vector from CLIP ViT-B/32 (`clip-ViT-B-32`, 512 dimensions) | Captions with a captioning model | One model encodes images and text. Sentence queries work. CPU cost is low | Users need to read why an image matched. Add captions then |
+| Image vector from CLIP ViT-B/32 (`clip-ViT-B-32`, 512 dimensions) | Captions with a captioning model | One model encodes images and text. Sentence queries work. CPU cost is low | Users need to see why an image matched. Add captions |
 | COSINE metric, FLAT index, vectors normalized | HNSW | About 525 vectors. FLAT is exact and needs no tuning | Search latency passes the target. Measure recall against FLAT first |
-| Primary key `id` (the Openverse id), field `sha256`, always `upsert` | `auto_id`, or `sha256` as key | A rerun cannot create duplicates. A changed file replaces its vector. A deleted file loses its row | The same image arrives under two ids. Ingestion already counts this as `duplicate_content` |
+| Primary key `id` (the Openverse id), field `sha256`, always `upsert` | `auto_id`, or `sha256` as key | A rerun cannot create duplicates. A changed file replaces its vector. A deleted file loses its row | The same image comes with two ids. Ingestion already counts this as `duplicate_content` |
 | Milvus Lite as a server | Milvus standalone (Milvus, etcd, MinIO) | Runs in about 100 MB of memory. Ingestion and the page can share it | Several writers or real traffic. Move to standalone or a managed Milvus |
-| Own `HttpRetry` helper | Spring `RetryTemplate`, Resilience4j | The helper reads `Retry-After` and tells "wait a bit" from "daily quota gone". It is one small class | Many more clients need the same rules. Then adopt a library |
+| Own `HttpRetry` helper | Spring `RetryTemplate`, Resilience4j | The helper reads `Retry-After` and tells "wait a bit" from "daily quota gone". It is one small class | Many more clients need the same rules. Use a library |
 | Thumbnails from `/v1/images/{id}/thumb/` | Original image URLs | One host, its own quota (20000 per day), small files | Higher resolution is needed |
 | Anonymous Openverse access | Registered client | No secret exists, so none can leak | The daily quota of 1000 search calls is too small |
 | One Python image for Milvus, ingest and app | Three images | One build. Ingest and app use the same model files | Image size matters more than build time |
@@ -194,8 +201,8 @@ Without the template, `car` and `horse` drop to 0.80 at P@5.
 cd search && uv run python -m imgsearch.evaluate
 ```
 
-Read these numbers with care. The classes are easy and far apart, each class has 25 images, and the labels carry noise.
-A score near 1.00 shows that the pipeline works. It does not show how the system performs on hard queries.
+Do not read these numbers as a quality claim. The classes are easy and far apart. Each class has only 25 images. The labels contain some noise.
+A score near 1.00 only shows that the pipeline works. It does not show how the system handles hard queries.
 Only `evaluate.py` reads `manifest.jsonl`.
 
 ### Measured on a MacBook (Apple silicon, CPU only)
