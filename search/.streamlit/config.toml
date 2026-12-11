@@ -1,0 +1,15 @@
+[client]
+# hide the Deploy button and the developer menu
+toolbarMode = "minimal"
+
+[theme]
+# one fixed light theme, so the page looks the same on every browser setting
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f4f5"
+textColor = "#18181b"
+linkColor = "#2563eb"
+borderColor = "#e4e4e7"
+baseRadius = "0.75rem"
+font = "sans-serif"

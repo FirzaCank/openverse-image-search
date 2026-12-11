@@ -20,6 +20,8 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 ENV HF_HUB_OFFLINE=1
 
 COPY src ./src
+# Streamlit reads the theme from .streamlit in the working folder
+COPY .streamlit ./.streamlit
 RUN uv sync --frozen --no-dev
 
 # no chown -R here: it copies every file into a new layer
