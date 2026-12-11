@@ -1,0 +1,25 @@
+README.md
+  s_d1ce3b555a1151::t_6499e1351453bc 78
+  s_d1ce3b555a1151::t_c4db4e04a664d2 47-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5485f5f864e33c0a7342745341ccc9a214bf5fd7",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_d1ce3b555a1151": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cac09de-a450-49d7-a94b-d5846a29e3ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
