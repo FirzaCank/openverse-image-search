@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: fetcher
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 30s
+
+fetcher:
+  base-url: https://api.openverse.org
+  per-class: 25
+  max-pages: 5
+  pacing: 1s
+  data-dir: ${DATA_DIR:../data}
+  # banana is left out: 8 of its first 25 images were food or people, not bananas
+  classes:
+    - dog
+    - cat
+    - horse
+    - elephant
+    - giraffe
+    - zebra
+    - penguin
+    - butterfly
+    - bicycle
+    - motorcycle
+    - car
+    - airplane
+    - sailboat
+    - train
+    - pizza
+    - strawberry
+    - guitar
+    - umbrella
+    - chair
+    - lighthouse
+    - tractor
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
