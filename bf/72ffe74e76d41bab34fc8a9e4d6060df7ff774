@@ -1,0 +1,27 @@
+search/src/imgsearch/evaluate.py
+  s_b653fb75db0656::t_29be4179efec88 38-39
+  s_b653fb75db0656::t_25c018c3870ccd 1-37,40-42,45-58,62-67,71-82
+  s_b653fb75db0656::t_adcf19f2f42791 43-44
+  s_b653fb75db0656::t_a4c2e65f1b1c79 59-61,68-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bf72ffe74e76d41bab34fc8a9e4d6060df7ff774",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
