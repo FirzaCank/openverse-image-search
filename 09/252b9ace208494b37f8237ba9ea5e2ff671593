@@ -1,0 +1,86 @@
+fetcher/src/main/java/com/example/imgfetch/FetcherApplication.java
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-4,6-7,9-10,14
+  s_b653fb75db0656::t_0fdc3295fabc24 5,8,11-13
+fetcher/src/main/java/com/example/imgfetch/ImageHit.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-21
+fetcher/src/main/java/com/example/imgfetch/FetchJobController.java
+  s_b653fb75db0656::t_28484b30c568dc 1-40
+fetcher/src/main/java/com/example/imgfetch/JobSnapshot.java
+  s_b653fb75db0656::t_28484b30c568dc 1-17
+fetcher/.gitignore
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-33
+fetcher/src/main/java/com/example/imgfetch/FetchRequest.java
+  s_b653fb75db0656::t_28484b30c568dc 1-10
+fetcher/src/main/java/com/example/imgfetch/ImageStore.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-22,24-57
+  s_b653fb75db0656::t_9ee7267cd14e0e 23
+fetcher/src/main/java/com/example/imgfetch/FetcherProperties.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-14,16
+  s_b653fb75db0656::t_9ee7267cd14e0e 15
+fetcher/src/main/resources/application.yml
+  s_b653fb75db0656::t_9f3757f189017d 15
+  s_b653fb75db0656::t_0fdc3295fabc24 1-14,16-43
+fetcher/pom.xml
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-68
+fetcher/src/main/java/com/example/imgfetch/RateLimitedException.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-9
+fetcher/src/main/java/com/example/imgfetch/FetchJob.java
+  s_b653fb75db0656::t_28484b30c568dc 1-58
+fetcher/src/main/java/com/example/imgfetch/HttpRetry.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-48,50-88
+  s_b653fb75db0656::t_a74277ca04f740 49
+fetcher/src/main/java/com/example/imgfetch/JobAlreadyRunningException.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-12
+fetcher/mvnw
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-295
+fetcher/mvnw.cmd
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-189
+fetcher/.mvn/wrapper/maven-wrapper.properties
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-3
+fetcher/src/main/java/com/example/imgfetch/Thumbnail.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-4
+fetcher/src/main/java/com/example/imgfetch/MetadataWriter.java
+  s_b653fb75db0656::t_9ee7267cd14e0e 46
+  s_b653fb75db0656::t_0fdc3295fabc24 1-5,8-10,12-16,19-25,27-45,47-48,50-51,53-72,75-77,79,95-97,99-100,122-124,127-132
+  s_b653fb75db0656::t_38e9a04a10c981 6-7,11,17-18,26,49,52,73-74,78,80-94,98,101-121,125-126
+fetcher/src/main/java/com/example/imgfetch/UnsupportedImageTypeException.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-8
+fetcher/src/main/java/com/example/imgfetch/OpenverseClient.java
+  s_b653fb75db0656::t_63c5cbb0662dfd 42,44-47,49,52
+  s_b653fb75db0656::t_0fdc3295fabc24 1-5,7-41,53-63
+  s_b653fb75db0656::t_c258624d1dbffd 6,43,48,50-51
+fetcher/src/main/java/com/example/imgfetch/SearchPage.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-16
+fetcher/src/main/java/com/example/imgfetch/ClassResult.java
+  s_b653fb75db0656::t_28484b30c568dc 1-7
+fetcher/src/main/java/com/example/imgfetch/FetchJobService.java
+  s_b653fb75db0656::t_28484b30c568dc 1-148
+fetcher/.gitattributes
+  s_b653fb75db0656::t_2bd21fdfc0d318 1-2
+fetcher/src/main/java/com/example/imgfetch/ThreadSleeper.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-12,14-20
+  s_b653fb75db0656::t_46fac54696fb64 13
+fetcher/src/main/java/com/example/imgfetch/Sleeper.java
+  s_b653fb75db0656::t_0fdc3295fabc24 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "09252b9ace208494b37f8237ba9ea5e2ff671593",
+  "prompts": {},
+  "humans": {
+    "h_1cf91b3d325968": {
+      "author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_b653fb75db0656": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cdc9e14-2f58-4c3f-a494-94da92e2c98d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Firza <102524044+FirzaCank@users.noreply.github.com>"
+    }
+  }
+}
